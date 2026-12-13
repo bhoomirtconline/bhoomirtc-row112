@@ -1,0 +1,21 @@
+name: Unzip site
+on:
+  push:
+    paths:
+      - 'row112-site.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP to repo root
+        run: |
+          unzip -o row112-site.zip
+          rm row112-site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract site"
+          git push
